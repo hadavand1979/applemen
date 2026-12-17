@@ -1367,6 +1367,127 @@
     }
     .marquee-dot { color: rgba(0,0,0,0.4); }
 
+    /* ── PHOTO ROLODEX ── */
+    #photos { background: var(--panel); }
+    .rolodex {
+      position: relative;
+      max-width: 720px;
+      margin: 0.5rem auto 0;
+    }
+    .rolodex-deck {
+      position: relative;
+      width: min(640px, 100%);
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+    }
+    .rolodex-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+    .rolodex-leaf {
+      position: absolute;
+      inset: 0;
+      background: #101610;
+      border: 1px solid rgba(46,125,50,0.28);
+    }
+    .rolodex-leaf.leaf-1 {
+      transform: translate(8px, 10px);
+      background: #182018;
+    }
+    .rolodex-leaf.leaf-2 {
+      transform: translate(16px, 20px);
+      background: #101610;
+    }
+    .rolodex-card {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: var(--dark);
+      border: 1px solid rgba(46,125,50,0.4);
+      overflow: hidden;
+      transform-origin: center bottom;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .rolodex-card.is-front { z-index: 3; }
+    .rolodex-card.is-under { z-index: 2; }
+    .rolodex-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    .rolodex-card::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--red), var(--green));
+    }
+    .rolodex-card.flip-next,
+    .rolodex-card.flip-prev {
+      z-index: 4;
+    }
+    .rolodex-card.flip-next,
+    .rolodex-card.flip-prev { transform-origin: center center; }
+    .rolodex-card.flip-next { animation: rolodexNext 0.62s ease-in forwards; }
+    .rolodex-card.flip-prev { animation: rolodexPrev 0.62s ease-in forwards; }
+    .rolodex-card.no-motion {
+      animation: none !important;
+      transform: none !important;
+    }
+    @keyframes rolodexNext {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-108%) rotate(-6deg); }
+    }
+    @keyframes rolodexPrev {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(108%) rotate(6deg); }
+    }
+    .rolodex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 2.35rem;
+    }
+    .rolodex-meta { min-width: 9rem; text-align: center; }
+    .rolodex-caption {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .rolodex-count {
+      margin-top: 0.2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .rolodex-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .rolodex-controls .btn:focus-visible {
+      outline: 2px solid var(--green-light);
+      outline-offset: 3px;
+    }
+
     /* ── SECTION BASE ── */
     section { padding: 6rem 5vw; }
     .section-label {
@@ -1845,12 +1966,29 @@
     .footer-links a:hover { color: var(--white); }
 
     /* ── RESPONSIVE ── */
+    @media (prefers-reduced-motion: reduce) {
+      .rolodex-card.flip-next,
+      .rolodex-card.flip-prev { animation: none; }
+    }
     @media (max-width: 768px) {
       #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
       .feature-grid { grid-template-columns: 1fr 1fr; }
       .hero-stats { gap: 1.5rem; }
       nav { padding: 0 4vw; }
       .nav-links { gap: 1.2rem; }
+      .rolodex-leaf.leaf-2 { transform: translate(10px, 12px); }
+    }
+    @media (max-width: 640px) {
+      .rolodex-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .rolodex-meta { grid-column: 1 / -1; grid-row: 1; }
+      .rolodex-controls [data-dir="-1"] { grid-column: 1; grid-row: 2; }
+      .rolodex-controls [data-dir="1"] { grid-column: 2; grid-row: 2; }
+      .rolodex-controls .btn { width: 100%; text-align: center; }
     }
     @media (max-width: 480px) {
       .nav-links { display: none; }
@@ -1943,6 +2081,31 @@
     <span class="marquee-item">Kids<span class="marquee-dot">✦</span></span>
   </div>
 </div>
+
+<!-- PHOTO ROLODEX -->
+<section id="photos" aria-labelledby="photos-title">
+  <p class="section-label">Food, Drinks &amp; Games</p>
+  <h2 class="section-title" id="photos-title">PHOTO <span>ROLODEX</span></h2>
+  <div class="rolodex" id="photo-rolodex">
+    <div class="rolodex-deck">
+      <div class="rolodex-leaf leaf-2" aria-hidden="true"></div>
+      <div class="rolodex-leaf leaf-1" aria-hidden="true"></div>
+      <div class="rolodex-stage">
+        <div class="rolodex-card is-under" aria-hidden="true"><img alt="" draggable="false"></div>
+        <div class="rolodex-card is-front"><img alt="" draggable="false"></div>
+      </div>
+    </div>
+    <div class="rolodex-controls">
+      <button type="button" class="btn btn-outline" data-dir="-1">Previous</button>
+      <div class="rolodex-meta">
+        <div class="rolodex-caption" id="rolodex-caption"></div>
+        <div class="rolodex-count" id="rolodex-count"></div>
+      </div>
+      <button type="button" class="btn btn-outline" data-dir="1">Next</button>
+    </div>
+    <p class="rolodex-live" aria-live="polite"></p>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -2373,6 +2536,185 @@
 
   // Init
   filterMenu('starters', document.querySelector('.cat-btn'));
+
+  // Photo rolodex: local pictures only, no remote feed.
+  (function () {
+    const photoFiles = [
+      "bar.jpg",
+      "pickleball.jpg",
+      "cornhole.jpg",
+      "pool tables.jpg",
+      "music.jpg",
+      "beers.jpg",
+      "drinks.jpg",
+      "crabdrink.jpg",
+      "shrimp.jpg",
+      "steakandcheese.jpg",
+      "mushroomswissbig.jpg"
+    ];
+
+    function altFromFilename(file) {
+      const base = file.replace(/\.[^.]+$/i, "");
+      const spaced = base
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/[_-]+/g, " ")
+        .replace(/mushroomswissbig/ig, "mushroom swiss")
+        .replace(/steakandcheese/ig, "steak and cheese")
+        .replace(/crabdrink/ig, "crab drink")
+        .replace(/\s+/g, " ")
+        .trim();
+      return spaced
+        .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
+        .replace(/\b(And|Of|The)\b/g, (word) => word.toLowerCase());
+    }
+
+    const photos = photoFiles.map((file) => ({
+      src: encodeURI(file),
+      alt: altFromFilename(file)
+    }));
+
+    const root = document.getElementById("photo-rolodex");
+    if (!root || photos.length === 0) return;
+
+    const stage = root.querySelector(".rolodex-stage");
+    const captionEl = document.getElementById("rolodex-caption");
+    const countEl = document.getElementById("rolodex-count");
+    const live = root.querySelector(".rolodex-live");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const INTERVAL = 4500;
+    const FLIP_MS = 640;
+
+    let front = stage.querySelector(".rolodex-card.is-front");
+    let under = stage.querySelector(".rolodex-card.is-under");
+    let index = 0;
+    let timer = null;
+    let hovered = false;
+    let focused = false;
+    let busy = false;
+
+    function setCard(card, photoIndex) {
+      const photo = photos[photoIndex];
+      const img = card.querySelector("img");
+      if (card.dataset.photo !== photo.src) {
+        card.dataset.photo = photo.src;
+        img.src = photo.src;
+      }
+      img.alt = "";
+    }
+
+    function showMeta(manual) {
+      const photo = photos[index];
+      captionEl.textContent = photo.alt;
+      countEl.textContent = (index + 1) + " / " + photos.length;
+      const visible = front.querySelector("img");
+      visible.alt = photo.alt;
+      if (manual) live.textContent = photo.alt + ". Photo " + (index + 1) + " of " + photos.length;
+    }
+
+    function schedule() {
+      clearInterval(timer);
+      timer = null;
+      if (reduceMotion || hovered || focused || document.hidden || photos.length < 2) return;
+      timer = setInterval(() => step(1, false), INTERVAL);
+    }
+
+    function step(delta, manual) {
+      if (busy || photos.length < 2) return;
+      const next = (index + delta + photos.length) % photos.length;
+      const upcoming = (next + 1) % photos.length;
+      clearInterval(timer);
+      timer = null;
+
+      if (reduceMotion) {
+        index = next;
+        setCard(front, index);
+        setCard(under, upcoming);
+        showMeta(manual);
+        schedule();
+        return;
+      }
+
+      busy = true;
+      setCard(under, next);
+      const flipping = front;
+      const revealed = under;
+      flipping.classList.remove("flip-next", "flip-prev");
+      void flipping.offsetWidth;
+      flipping.classList.add(delta < 0 ? "flip-prev" : "flip-next");
+
+      window.setTimeout(() => {
+        flipping.classList.add("no-motion");
+        flipping.classList.remove("flip-next", "flip-prev", "is-front");
+        flipping.classList.add("is-under");
+        flipping.setAttribute("aria-hidden", "true");
+        revealed.classList.remove("is-under");
+        revealed.classList.add("is-front");
+        revealed.removeAttribute("aria-hidden");
+        front = revealed;
+        under = flipping;
+        index = next;
+        setCard(under, upcoming);
+        showMeta(manual);
+        void under.offsetWidth;
+        under.classList.remove("no-motion");
+        busy = false;
+        schedule();
+      }, FLIP_MS);
+    }
+
+    root.querySelectorAll("[data-dir]").forEach((button) => {
+      button.addEventListener("click", () => step(Number(button.dataset.dir), true));
+    });
+
+    root.addEventListener("mouseenter", () => {
+      hovered = true;
+      schedule();
+    });
+    root.addEventListener("mouseleave", () => {
+      hovered = false;
+      schedule();
+    });
+    root.addEventListener("focusin", () => {
+      requestAnimationFrame(() => {
+        focused = !!root.querySelector(":focus-visible");
+        schedule();
+      });
+    });
+    root.addEventListener("focusout", (event) => {
+      if (root.contains(event.relatedTarget)) return;
+      focused = false;
+      schedule();
+    });
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        step(1, true);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(-1, true);
+      }
+    });
+
+    let swipeX = null;
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      swipeX = event.clientX;
+    });
+    stage.addEventListener("pointerup", (event) => {
+      if (swipeX == null) return;
+      const deltaX = event.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(deltaX) < 48) return;
+      step(deltaX < 0 ? 1 : -1, true);
+    });
+    stage.addEventListener("pointercancel", () => { swipeX = null; });
+    document.addEventListener("visibilitychange", schedule);
+
+    setCard(front, 0);
+    setCard(under, photos.length > 1 ? 1 : 0);
+    showMeta(false);
+    schedule();
+  })();
 
   // Highlight today's hours
   const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
