@@ -756,6 +756,29 @@
   .price-table td:first-child{color:var(--white);font-weight:700;text-transform:uppercase;}
   .price-table td:not(:first-child), .price-table th:not(:first-child){text-align:right;color:var(--green-light);}
   .price-note{color:var(--grey);font-size:.9rem;margin:0 0 2rem;}
+  .price-tablist{
+    display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 1.75rem;
+  }
+  .price-tab{position:relative;min-width:0;}
+  .price-tab input{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  .price-tab label{
+    display:flex;align-items:center;justify-content:center;width:100%;
+    min-height:48px;padding:.8rem .5rem;border-radius:8px;cursor:pointer;
+    border:1px solid rgba(46,125,50,.28);background:var(--panel);color:var(--grey);
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.1;
+  }
+  .price-tab:has(input:checked) label{
+    background:var(--green);color:#fff;border-color:var(--green);
+    box-shadow:0 4px 20px rgba(46,125,50,.4);
+  }
+  .price-tab:focus-within label{outline:2px solid var(--green-light);outline-offset:3px;}
+  .price-tabs:has(#tab-pound:checked) #panel-person{display:none;}
+  .price-tabs:not(:has(#tab-pound:checked)) #panel-pound{display:none;}
+  .price-panel .notice-pill{display:block;width:fit-content;max-width:100%;margin:0 auto 1.5rem;text-align:center;}
   .choice-grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
     gap:.55rem;margin:0 0 1.75rem;
@@ -802,6 +825,8 @@
   @media(max-width:800px){.nav-links{display:none;}}
   @media(max-width:480px){
     .notice-pill{font-size:.95rem;letter-spacing:.04em;padding:.55rem 1rem;max-width:100%;}
+    .price-tab label{font-size:1rem;letter-spacing:.06em;padding:.7rem .4rem;}
+    .price-table th,.price-table td{padding:.75rem .25rem;}
   }
 </style>
 </head>
@@ -825,7 +850,6 @@
   <h1>Order <span>Catering</span></h1>
   <p>From the kitchen at Applemen Sports Bar in Inwood, WV.</p>
   <p>Applemen also has <a href="/#activities">pickleball, cornhole, and beach volleyball</a>.</p>
-  <div class="notice-pill">Large orders require 2 weeks notice</div>
 </div>
 
 <section>
@@ -833,6 +857,19 @@
   <h2 class="section-title">CATERING <span>CHOICES</span></h2>
   <p class="lede">All products are Homestyle made with Love!</p>
 
+  <div class="price-tabs">
+    <div class="price-tablist" role="radiogroup" aria-label="Catering prices">
+      <div class="price-tab">
+        <input type="radio" name="catering-prices" id="tab-person" checked>
+        <label for="tab-person">Per-Person</label>
+      </div>
+      <div class="price-tab">
+        <input type="radio" name="catering-prices" id="tab-pound">
+        <label for="tab-pound">By The Pound</label>
+      </div>
+    </div>
+
+    <div class="price-panel" id="panel-person">
   <p class="section-label">Meats</p>
   <div class="choice-grid">
     <div class="choice-item">Pork BBQ</div>
@@ -916,7 +953,10 @@
       </div>
     </div>
   </div>
+    </div>
 
+    <div class="price-panel" id="panel-pound">
+  <div class="notice-pill">Large orders require 2 weeks notice</div>
   <p class="section-label">Catering menu</p>
   <h2 class="section-title">BY THE <span>POUND</span></h2>
   <table class="price-table">
@@ -964,6 +1004,8 @@
       <tr><td>Cheesecake</td><td>$65</td></tr>
     </tbody>
   </table>
+    </div>
+  </div>
 
   <p class="lede">Applemen is a sports bar with wings, TVs for football and basketball, keno, lottery, Powerball, and casino, plus <a href="/#activities">pickleball, cornhole, and beach volleyball</a>. The <a href="/#menu">restaurant menu</a> is separate from this catering list.</p>
 
