@@ -71,8 +71,8 @@
       "url": "https://applemensportsbar.com/",
       "image": [
         "https://applemensportsbar.com/og-image.jpg",
-        "https://applemensportsbar.com/pickleball.jpg",
-        "https://applemensportsbar.com/cornhole.jpg"
+        "https://applemensportsbar.com/photos/pickleball.jpg",
+        "https://applemensportsbar.com/photos/cornhole.jpg"
       ],
       "logo": "https://applemensportsbar.com/APPLEMEN%20SPORTS%20BAR%20COLOR.png",
       "telephone": "+1-304-810-8640",
@@ -1782,130 +1782,6 @@
     .footer-fb a:hover { color: var(--white); }
 
 
-    /* ── GALLERY ── */
-    #gallery { background: var(--black); }
-    .gallery-filters {
-      display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem;
-    }
-    .gal-btn {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.5rem 1.2rem;
-      border: 1px solid rgba(46,125,50,0.35);
-      background: transparent;
-      color: var(--grey);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .gal-btn.active, .gal-btn:hover {
-      background: var(--green);
-      color: var(--white);
-      border-color: var(--green);
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 6px;
-    }
-    .gallery-grid .tall {
-      grid-row: span 2;
-    }
-    .gallery-grid .wide {
-      grid-column: span 2;
-    }
-    .gal-item {
-      position: relative;
-      overflow: hidden;
-      background: var(--panel);
-      aspect-ratio: 1;
-      cursor: pointer;
-    }
-    .gal-item.tall { aspect-ratio: unset; }
-    .gal-item img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .gal-item:hover img { transform: scale(1.06); }
-    .gal-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      display: flex; align-items: flex-end;
-      padding: 1.2rem;
-    }
-    .gal-item:hover .gal-overlay { opacity: 1; }
-    .gal-caption {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-    /* placeholder styling when no image loaded */
-    .gal-placeholder {
-      width: 100%; height: 100%;
-      min-height: 220px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 0.5rem;
-      background: var(--panel);
-      border: 1px dashed rgba(46,125,50,0.25);
-    }
-    .gal-placeholder-icon { font-size: 2rem; opacity: 0.4; }
-    .gal-placeholder-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--grey);
-      opacity: 0.6;
-    }
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(0,0,0,0.92);
-      align-items: center; justify-content: center;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 90vw; max-height: 85vh;
-      object-fit: contain;
-      box-shadow: 0 0 60px rgba(0,0,0,0.8);
-    }
-    .lightbox-close {
-      position: absolute; top: 1.5rem; right: 2rem;
-      font-size: 2rem; color: var(--white);
-      cursor: pointer; opacity: 0.7; line-height: 1;
-      background: none; border: none;
-      transition: opacity 0.2s;
-    }
-    .lightbox-close:hover { opacity: 1; }
-    .lightbox-caption {
-      position: absolute; bottom: 2rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.7);
-    }
-    .gallery-note {
-      margin-top: 2rem;
-      padding: 1.25rem 1.5rem;
-      border: 1px dashed rgba(46,125,50,0.3);
-      background: rgba(46,125,50,0.05);
-      font-size: 0.85rem;
-      color: var(--grey);
-      line-height: 1.7;
-    }
-    .gallery-note strong { color: var(--green-light); }
-
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
@@ -2006,7 +1882,6 @@
     <li><a href="#hours">Hours</a></li>
     <li><a href="#menu">Menu</a></li>
     <li><a href="#events">Events</a></li>
-    <li><a href="#gallery">Gallery</a></li>
     <li><a href="/parties">Parties</a></li>
     <li><a href="/catering">Catering</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -2254,30 +2129,6 @@
   </div>
 </section>
 
-
-<!-- GALLERY -->
-<section id="gallery">
-  <p class="section-label">Inside &amp; Out</p>
-  <h2 class="section-title">PHOTO <span>GALLERY</span></h2>
-
-  <div class="gallery-filters">
-    <button class="gal-btn active" onclick="filterGallery('all', this)">All</button>
-    <button class="gal-btn" onclick="filterGallery('food', this)">Food &amp; Drinks</button>
-    <button class="gal-btn" onclick="filterGallery('bar', this)">The Bar</button>
-    <button class="gal-btn" onclick="filterGallery('outside', this)">Outside &amp; Events</button>
-  </div>
-
-  <div class="gallery-grid" id="gallery-grid"></div>
-
-</section>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <img id="lightbox-img" src="" alt="">
-  <div class="lightbox-caption" id="lightbox-caption"></div>
-</div>
-
 <!-- CONTACT -->
 <section id="contact">
   <div>
@@ -2471,74 +2322,12 @@
   }
 
 
-  // ── GALLERY ──
-  const galleryPhotos = [
-    // ============================================================
-    // TO ADD YOUR OWN PHOTOS: replace the src URLs below with
-    // links to your real photos from Facebook, Google Photos, etc.
-    // ============================================================
-    { src: './mushroomswissbig.jpg', caption: 'Applemen Special Burger at Applemen Sports Bar', category: 'food' },
-    { src: 'wings.jpg', caption: 'Wings at Applemen Sports Bar', category: 'food', tall: true },
-    { src: 'shrimp.jpg', caption: 'Shrimp', category: 'food' },
-    { src: 'beers.jpg', caption: 'Beer', category: 'food' },    
-    { src: 'crabdrink.jpg', caption: 'Drinks', category: 'food' },    
-    { src: 'drinks.jpg', caption: 'Drinks', category: 'food' },    
-    { src: 'steakandcheese.jpg', caption: 'Steak and Cheese Flatbread at Applemen Sports Bar', category: 'food' },
-    { src: 'bar.jpg', caption: 'The bar at Applemen Sports Bar', category: 'bar', wide: true },
-    { src: 'pickleball.jpg', caption: 'Outdoor pickleball courts at Applemen Sports Bar', category: 'outside' },
-    { src: 'cornhole.jpg', caption: 'Cornhole boards on the artificial turf at Applemen Sports Bar', category: 'outside' },
-    { src: 'music.jpg', caption: 'Live Music Nights', category: 'outside' },
-  ];
-
-  let currentGalleryFilter = 'all';
-
-  function filterGallery(cat, btn) {
-    document.querySelectorAll('.gal-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentGalleryFilter = cat;
-    renderGallery();
-  }
-
-  function renderGallery() {
-    const grid = document.getElementById('gallery-grid');
-    const filtered = currentGalleryFilter === 'all'
-      ? galleryPhotos
-      : galleryPhotos.filter(p => p.category === currentGalleryFilter);
-
-    grid.innerHTML = filtered.map((photo, i) => `
-      <div class="gal-item${photo.tall ? ' tall' : ''}${photo.wide ? ' wide' : ''}"
-           onclick="openLightbox('${photo.src}', '${photo.caption}')">
-        <img src="${photo.src}" alt="${photo.caption}" loading="lazy">
-        <div class="gal-overlay">
-          <div class="gal-caption">${photo.caption}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function openLightbox(src, caption) {
-    const img = document.getElementById('lightbox-img');
-    img.src = src;
-    img.alt = caption;
-    document.getElementById('lightbox-caption').textContent = caption;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-  renderGallery();
-
   // Init
   filterMenu('starters', document.querySelector('.cat-btn'));
 
-  // Photo rolodex: local pictures only, no remote feed.
+  // Photo rolodex. To add a picture: save the file in the photos folder, then add its filename here.
   (function () {
+    const photoFolder = "photos";
     const photoFiles = [
       "bar.jpg",
       "pickleball.jpg",
@@ -2569,7 +2358,7 @@
     }
 
     const photos = photoFiles.map((file) => ({
-      src: encodeURI(file),
+      src: encodeURI(photoFolder + "/" + file),
       alt: altFromFilename(file)
     }));
 
