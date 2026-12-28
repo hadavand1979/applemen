@@ -328,7 +328,7 @@
           "name": "What are the hours at Applemen Sports Bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Monday through Thursday 11:00 AM to 11:00 PM, Friday and Saturday 11:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays."
+            "text": "Monday through Thursday 11:00 AM to 11:00 PM, Friday 11:00 AM to 1:00 AM, Saturday 9:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays."
           }
         },
         {
@@ -493,6 +493,16 @@
   @media(max-width:640px){
     .nav-links{display:none;}
   }
+
+  .nav-links li.dd{position:relative;}
+  .dd-menu{display:none;position:absolute;top:calc(100% + 22px);left:-1rem;min-width:220px;background:rgba(10,10,10,.97);border:1px solid rgba(46,125,50,.3);border-radius:8px;padding:.5rem 0;list-style:none;z-index:200;}
+  .nav-links li.dd:hover .dd-menu,.nav-links li.dd:focus-within .dd-menu{display:block;}
+  .dd-menu::before{content:'';position:absolute;top:-22px;left:0;right:0;height:22px;}
+  .dd-menu a{display:block;padding:.55rem 1.2rem;white-space:nowrap;opacity:.85;}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0 2rem;}
+  .gallery img{width:100%;height:340px;object-fit:cover;border-radius:10px;border:1px solid rgba(46,125,50,.2);}
+  .nav-links{align-items:center}
+  .nav-links li{display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -503,7 +513,8 @@
     <li><a href="/#about">About</a></li>
     <li><a href="/#hours">Hours</a></li>
     <li><a href="/#menu">Menu</a></li>
-    <li><a href="/#events">Events</a></li>
+    <li class="dd"><a href="/events">Activities &#9662;</a><ul class="dd-menu"><li><a href="/nye-2027">New Year&#39;s Eve 2027</a></li><li><a href="/pickleball">Pickleball</a></li><li><a href="/cornhole">Cornhole</a></li><li><a href="/volleyball">Volleyball</a></li><li><a href="/live-music-trivia">Live Music &amp; Trivia</a></li><li><a href="/family-friendly">Family Friendly</a></li><li><a href="/deck-patio">Deck &amp; Patio</a></li><li><a href="/events">Events</a></li></ul></li>
+    <li><a href="/breakfast">Breakfast</a></li>
     <li><a href="/parties" class="active">Parties</a></li>
     <li><a href="/catering">Catering</a></li>
     <li><a href="/#contact">Contact</a></li>
@@ -542,6 +553,11 @@
     <p>We work with you to make your event a success. Food &amp; drink packages available. Applemen has pickleball, cornhole, and beach volleyball, TVs for football and basketball, keno, lottery, Powerball, and casino. <a href="/catering">Catering</a> is available, and large orders require 2 weeks notice. Reach out and let's talk details — we love a good party.</p>
   </div>
 
+  <p class="section-label">Holiday Fun</p>
+  <h2 class="section-title">CHRISTMAS <span>PARTIES</span></h2>
+  <p class="events-intro">Applemen hosts holiday and Christmas parties, including visits from Santa. Book yours: <a href="tel:+13048108640">304-810-8640</a>.</p>
+  <div class="gallery"><img src="/photos/web/christmas-party-santa-family.jpg" alt="Family with Santa at an Applemen Sports Bar Christmas party in Inwood, WV" loading="lazy"><img src="/photos/web/christmas-party-santa.jpg" alt="Santa at an Applemen Sports Bar Christmas party" loading="lazy"></div>
+
   <p class="section-label" id="faq">Good to Know</p>
   <h2 class="section-title">QUESTIONS <span>ANSWERED</span></h2>
   <div class="faq-list">
@@ -550,7 +566,7 @@
     <h3>How do I book a party at Applemen Sports Bar?</h3>
     <p>Call or text 304-810-8640.</p>
     <h3>What are the hours at Applemen Sports Bar?</h3>
-    <p>Monday through Thursday 11:00 AM to 11:00 PM, Friday and Saturday 11:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays.</p>
+    <p>Monday through Thursday 11:00 AM to 11:00 PM, Friday 11:00 AM to 1:00 AM, Saturday 9:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays.</p>
     <h3>Does Applemen host pickleball, volleyball, and cornhole tournaments?</h3>
     <p>Yes. Applemen hosts pickleball tournaments, volleyball tournaments, and cornhole tournaments, and has pickleball, cornhole, and beach volleyball.</p>
     <h3>Can Applemen cater a party?</h3>
@@ -581,7 +597,7 @@
       <div class="cc-icon cc-web">🕐</div>
       <div class="cc-info">
         <div class="cc-label">Hours</div>
-        <div class="cc-value"><a href="/#hours">Mon–Thu 11:00 AM–11:00 PM · Fri–Sat 11:00 AM–1:00 AM · Sun 9:00 AM–9:00 PM</a></div>
+        <div class="cc-value"><a href="/#hours">Mon–Thu 11:00 AM–11:00 PM · Fri 11:00 AM–1:00 AM · Sat 9:00 AM–1:00 AM · Sun 9:00 AM–9:00 PM</a></div>
       </div>
     </div>
 

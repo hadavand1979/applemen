@@ -88,7 +88,7 @@
         "addressCountry": "US"
       },
       "slogan": "Food, Drinks, Games, Live Music",
-      "description": "Applemen Sports Bar is a sports bar at 72 Pedal Car Dr in Inwood, West Virginia with pickleball, cornhole, and beach volleyball, plus wings, TVs for football and basketball, keno, lottery, Powerball, casino, and catering. It serves food and drinks, hosts live music and Pour House Trivia Night on Tuesdays at 7:00 PM, and has an event space that is free to use. Kids can stay until 9pm. Hours may vary on holidays.",
+      "description": "Applemen Sports Bar is a sports bar at 72 Pedal Car Dr in Inwood, West Virginia with pickleball, cornhole, and beach volleyball, plus wings, TVs for football and basketball, keno, lottery, Powerball, casino, and catering. It serves food and drinks, hosts live music and Pour House Trivia Night on Tuesdays at 7:00 PM, and has an event space that is free to use. Kids can stay until 9pm. Hours may vary on holidays. New Year's Eve (Dec 31) we close at 1:30 AM.",
       "hasMenu": {
         "@id": "https://applemensportsbar.com/#menu"
       },
@@ -109,12 +109,23 @@
         },
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Friday",
-            "Saturday"
-          ],
+          "dayOfWeek": "Friday",
           "opens": "11:00",
           "closes": "01:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "01:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Thursday",
+          "opens": "11:00",
+          "closes": "01:30",
+          "validFrom": "2026-12-31",
+          "validThrough": "2026-12-31"
         },
         {
           "@type": "OpeningHoursSpecification",
@@ -302,7 +313,10 @@
             "url": "https://applemensportsbar.com/catering"
           }
         }
-      ]
+      ],
+      "event": {
+        "@id": "https://applemensportsbar.com/nye-2027#event"
+      }
     },
     {
       "@type": "FAQPage",
@@ -365,7 +379,7 @@
           "name": "What are the hours at Applemen Sports Bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Monday through Thursday 11:00 AM to 11:00 PM, Friday and Saturday 11:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays."
+            "text": "Monday through Thursday 11:00 AM to 11:00 PM, Friday 11:00 AM to 1:00 AM, Saturday 9:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays."
           }
         },
         {
@@ -1237,6 +1251,14 @@
       transition: opacity 0.2s, color 0.2s;
     }
     .nav-links a:hover { opacity: 1; color: var(--green); }
+  .nav-links li.dd{position:relative;}
+  .dd-menu{display:none;position:absolute;top:calc(100% + 22px);left:-1rem;min-width:220px;background:rgba(10,10,10,.97);border:1px solid rgba(46,125,50,.3);border-radius:8px;padding:.5rem 0;list-style:none;z-index:200;}
+  .nav-links li.dd:hover .dd-menu,.nav-links li.dd:focus-within .dd-menu{display:block;}
+  .dd-menu::before{content:'';position:absolute;top:-22px;left:0;right:0;height:22px;}
+  .dd-menu a{display:block;padding:.55rem 1.2rem;white-space:nowrap;opacity:.85;}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0 2rem;}
+  .gallery img{width:100%;height:340px;object-fit:cover;border-radius:10px;border:1px solid rgba(46,125,50,.2);}
+
 
     /* ── HERO ── */
     #hero {
@@ -1873,7 +1895,40 @@
       .nav-links { display: none; }
       .feature-grid { grid-template-columns: 1fr; }
     }
-  </style>
+    .nav-links{align-items:center}
+  .nav-links li{display:flex;align-items:center}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2rem;}
+  
+  .contact-card{
+    background:#131a13;border:1px solid rgba(46,125,50,.15);
+    border-radius:8px;padding:1.2rem;display:flex;align-items:center;gap:1rem;
+  }
+  .contact-card.full{grid-column:span 1;}
+  
+  .cc-icon{
+    width:46px;height:46px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  }
+  .cc-phone{background:rgba(198,40,40,.2);border:1px solid rgba(198,40,40,.35);}
+  .cc-web  {background:rgba(46,125,50,.2); border:1px solid rgba(46,125,50,.35);}
+  .cc-fb   {background:rgba(24,119,242,.18);border:1px solid rgba(24,119,242,.3);}
+  .cc-dd   {background:rgba(255,80,0,.15); border:1px solid rgba(255,80,0,.28);}
+  .cc-info{flex:1;min-width:0;}
+  .cc-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:#7a9a7a;font-family:'Barlow Condensed',sans-serif;}
+  .cc-value{font-weight:600;font-size:1rem;color:#f0f7f0;margin-top:.15rem;}
+  .cc-value a{color:#66bb6a;text-decoration:none;}
+  .cc-value a:hover{text-decoration:underline;}
+  .phone-big{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em;color:#f0f7f0;}
+  .qr-box{
+    flex-shrink:0;width:80px;height:80px;
+    background:#fff;border-radius:8px;padding:4px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .qr-box img{width:72px;height:72px;display:block;}
+  a.phone-big{text-decoration:none;display:block;}
+  .cc-value a{color:var(--green-light,#66bb6a);}
+
+</style>
 </head>
 <body>
 
@@ -1884,7 +1939,8 @@
     <li><a href="#about">About</a></li>
     <li><a href="#hours">Hours</a></li>
     <li><a href="#menu">Menu</a></li>
-    <li><a href="#events">Events</a></li>
+    <li class="dd"><a href="/events">Activities &#9662;</a><ul class="dd-menu"><li><a href="/nye-2027">New Year&#39;s Eve 2027</a></li><li><a href="/pickleball">Pickleball</a></li><li><a href="/cornhole">Cornhole</a></li><li><a href="/volleyball">Volleyball</a></li><li><a href="/live-music-trivia">Live Music &amp; Trivia</a></li><li><a href="/family-friendly">Family Friendly</a></li><li><a href="/deck-patio">Deck &amp; Patio</a></li><li><a href="/events">Events</a></li></ul></li>
+    <li><a href="/breakfast">Breakfast</a></li>
     <li><a href="/parties">Parties</a></li>
     <li><a href="/catering">Catering</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -2048,7 +2104,7 @@
       <tr><td>Wednesday</td><td>11:00 AM – 11:00 PM</td></tr>
       <tr><td>Thursday</td><td>11:00 AM – 11:00 PM</td></tr>
       <tr class="highlight"><td>Friday</td><td>11:00 AM – 1:00 AM</td></tr>
-      <tr class="highlight"><td>Saturday</td><td>11:00 AM – 1:00 AM</td></tr>
+      <tr class="highlight"><td>Saturday</td><td>9:00 AM – 1:00 AM</td></tr>
       <tr><td>Sunday</td><td>9:00 AM – 9:00 PM</td></tr>
     </table>
     <p style="margin-top: 2rem; color: var(--grey); font-size: 0.85rem;">Hours may vary on holidays. Follow us on <a href="https://www.facebook.com/applemensportsbar" target="_blank" style="color: var(--green);">Facebook</a> for the latest updates.</p>
@@ -2089,6 +2145,16 @@
   <p class="section-label">What's On</p>
   <h2 class="section-title">WEEKLY <span>EVENTS</span></h2>
   <div class="events-grid">
+    <div class="event-card" style="border-color:#c9a24a;">
+      <div class="event-day">Every Saturday &amp; Sunday · 9 AM to 12 PM</div>
+      <h3 class="event-name"><a href="/breakfast" style="color:inherit;text-decoration:none;">Weekend Breakfast Buffet</a></h3>
+      <div class="event-desc">All-you-can-eat breakfast buffet, $12.99 adults and $6 kids under 10. Every Saturday and Sunday, 9:00 AM to 12:00 PM. <a href="/breakfast" style="color:var(--green);">See the buffet →</a></div>
+    </div>
+    <div class="event-card" style="cursor:pointer;border-color:#c9a24a;" onclick="window.location='/nye-2027'">
+      <div class="event-day">Thu, Dec 31 · 8 PM till midnight</div>
+      <h3 class="event-name"><a href="/nye-2027" style="color:inherit;text-decoration:none;">New Year's Eve 2027 Party</a></h3>
+      <div class="event-desc">No cover charge. Live music by Lasting Memories, champagne and party favors at midnight, plus NYE dinner specials. <a href="/nye-2027" style="color:var(--green);">See the menu →</a></div>
+    </div>
     <div class="event-card">
       <div class="event-day">Every Tuesday · 7:00 PM</div>
       <h3 class="event-name">Pour House Trivia Night</h3>
@@ -2137,29 +2203,60 @@
   <div>
     <p class="section-label">Come See Us</p>
     <h2 class="section-title">FIND <span>US</span></h2>
-    <div class="contact-info-block">
-      <div class="contact-row">
-        <div class="contact-icon">📍</div>
-        <div>
-          <div class="contact-label">Address</div>
-          <a href="https://maps.google.com/?q=72+Pedal+Car+Dr+Inwood+WV+25428" target="_blank" class="contact-value">72 Pedal Car Dr<br>Inwood, WV 25428</a>
-        </div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-icon">📞</div>
-        <div>
-          <div class="contact-label">Phone</div>
-          <a href="tel:3048108640" class="contact-value">(304) 810-8640</a>
-        </div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-icon">💬</div>
-        <div>
-          <div class="contact-label">Social Media</div>
-          <a href="https://www.facebook.com/applemensportsbar" target="_blank" class="contact-value">Follow us on Facebook</a>
-        </div>
+    <div class="contact-grid">
+
+    <div class="contact-card full">
+      <div class="cc-icon cc-phone">📞</div>
+      <div class="cc-info">
+        <div class="cc-label">Call or Text</div>
+        <a href="tel:+13048108640" class="phone-big">304-810-8640</a>
       </div>
     </div>
+
+    <div class="contact-card full">
+      <div class="cc-icon cc-web">📍</div>
+      <div class="cc-info">
+        <div class="cc-label">Address</div>
+        <div class="cc-value"><a href="https://maps.google.com/?q=72+Pedal+Car+Dr+Inwood+WV+25428">72 Pedal Car Dr, Inwood, WV 25428</a></div>
+      </div>
+    </div>
+
+    <div class="contact-card full">
+      <div class="cc-icon cc-web">🕐</div>
+      <div class="cc-info">
+        <div class="cc-label">Hours</div>
+        <div class="cc-value"><a href="/#hours">Mon–Thu 11:00 AM–11:00 PM · Fri 11:00 AM–1:00 AM · Sat 9:00 AM–1:00 AM · Sun 9:00 AM–9:00 PM</a></div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cc-icon cc-web">🌐</div>
+      <div class="cc-info">
+        <div class="cc-label">Website</div>
+        <div class="cc-value"><a href="https://applemensportsbar.com">applemensportsbar.com</a></div>
+      </div>
+      <div class="qr-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACECAIAAADeJhTwAAADL0lEQVR4nO2dQU7DQAwAAfEL/sRj+VPfUY6shCzZst1OqpkjJGnakeNsvOu83+/3N2Hw8ewTkD+UAUIZIJQBQhkglAFCGSA+o398fX+Nf9jt51ba/jyHzL7ROZ/7Zr5Xdfsq0XcxMkAoA4QyQIQ546R6rT/JXHOnrsvReW7kkiqZ4xsZIJQBQhkgUjnjZOraOpUnorFI5u/VcUz0uRHVYxoZIJQBQhkgyjljg2qOObfv7FvdZhsjA4QyQCgDBCJnRET38p17/I36xBRGBghlgFAGiHLO2LgHz9QbMttH20TH6XyXjd/ByAChDBDKAJHKGdv35pladKdukaH6/GoDIwOEMkAoA0SYMx75TH/q+r4xtnjk72BkgFAGCGWASK3PmFqvkKldV+c1TT2nyuxbxXlTF0YZIJQB4j3TO2Tjulk95tSavs45REzN3TIyQCgDhDJAhDmjUz/IjEs6Y5epscLUGr2p51dGBghlgFAGiFQ9Y6p+sDFH9pFr+qbyaISRAUIZIJQBYqXf1Pa4obpvdazTqZ93xh9GBghlgFAGiPKzqWibiKn+gLQ+g9FnRVjPuBjKAKEMEGP1jGjfk07fjkf2MdzIWxmMDBDKAKEMEGPrM6Z6OmX6Sm3ks4jM7zDVw8rIAKEMEMoAMbYO/Fn37531GRs18Og8MxgZIJQBQhkgUs+mTqbmlT5rfcb2O5Q6+cnIAKEMEMoA0Xrn0tR1v9NvKnP87fUZGXw2dTGUAUIZIFrvXOrUEjrPiLaP2cH1GS+CMkAoA0Tr/Rkba7+r9YyNdy516IyTjAwQygChDBCpflMbEPqrZ/aN2OjBZWSAUAYIZYBYWQceUe1rO9XLNjqH7Z64zpu6MMoAoQwQrRp4hs6zmgzbNYzO+owqRgYIZYBQBohWDTxiqu/s9lgh07uwinNtXwRlgFAGiFYNfIPOfNnMdX97fWL1mCdGBghlgFAGCFzOmOovMnUOU9uYMy6GMkAoA0Q5Z2zUCTbe4z3VS7Ez56q6r5EBQhkglAFirN9UlU6vp5ONNeGd9234/owXQRkglAHiaesz5D9GBghlgFAGCGWAUAYIZYBQBohf2m0fsS3kMwUAAAAASUVORK5CYII=" alt="Website QR Code"></div>
+    </div>
+
+    <div class="contact-card">
+      <div class="cc-icon cc-fb">👍</div>
+      <div class="cc-info">
+        <div class="cc-label">Facebook</div>
+        <div class="cc-value"><a href="https://www.facebook.com/applemensportsbar">fb.com/applemensportsbar</a></div>
+      </div>
+      <div class="qr-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACECAIAAADeJhTwAAADHUlEQVR4nO2d0W3cMAxAc0G36CgZKrN0qI7SOa6fJZAKIEHy/By895n4LN890LJEiX48n883YfB+9QXIP5QBQhkglAFCGSCUAUIZIH6c/vHz43O8sT+/f/33/PHv1es5nbN6PdV2O5zaNTJAKAOEMkAc+4xI5t56InOvPx0fj6keX+1jMt9x43eIGBkglAFCGSBSfUYkc+/r3Fun+pJT3zA1btj4HYwMEMoAoQwQ5T5jis4zfmcMUW33lRgZIJQBQhkgLuszIp1n/0xfspGT2MDIAKEMEMoAUe4ztp/NM3NT1c+eqOZaOm1lMDJAKAOEMkCk+ozt5/Tq3FFnDqqaM49s/w5GBghlgFAGiMdVe/o6z/jVc1a5Ks9hZIBQBghlgDj2GZ39E509Exmm9lVsXGd13VfEyAChDBDKANGam+rcH6vtTs0vZeics3MNRgYIZYBQBohjnzG1HmlqzevUHm/yuMfIAKEMEMoAUZ6b6owhOuODqX3gmfNnvmOnlolzUzdAGSCUASI1zjixcV/erucxNf6YajdiZIBQBghlgEitm5paz5phuxYhIbfvOOMGKAOEMkCs7AOn5as7c00dqt/XyAChDBDKAFEeZ0Q21kRVj6m2leGVY6aIkQFCGSCUAaJVO2Sq3nhn/VX1mMxnN+bczGfcDGWAUAaIlXVThJxBhDBGyVyPkQFCGSCUAaJVO2QjD7y97naq3Y11AUYGCGWAUAYI9DuXtnPXG3VtO+MkIwOEMkAoA0Rqbiqy/e6j7Zrn2+umrDf1TVAGCGWAQNS17ewf7OQPOuOMqZxNxMgAoQwQygBxnJt6ZV2mjRq02/VOTsecriGDkQFCGSCUASKVz9hYdzSV89imk9uo9lVGBghlgFAGiMty4NV8xvY7OSKd+ufxOl03dWOUAUIZIFZqh2TYfud2tX77dh2tDEYGCGWAUAaIy/qMDBt7Jk6fzbC95srIAKEMEMoA0aodMgV5Lewr59CMDBDKAKEMEK13u3bYWI801Z9tjFfMgd8MZYBQBojL9mfIV4wMEMoAoQwQygChDBDKAKEMEH8BUzAhcS4n9osAAAAASUVORK5CYII=" alt="Facebook QR Code"></div>
+    </div>
+
+    <div class="contact-card full">
+      <div class="cc-icon cc-dd">🚗</div>
+      <div class="cc-info">
+        <div class="cc-label">Order on DoorDash</div>
+        <div class="cc-value"><a href="https://doordash.com/store/applemen-sports-bar-inwood-32146159/">DoorDash — Applemen Sports Bar (Inwood)</a></div>
+      </div>
+      <div class="qr-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFIklEQVR4nO3dQZLUMBBEUYbgFhyVNUflHM0SLfgRVVGVshf/LQe3bGYyZLVckr8+n8836X++P30Bei/DIWQ4hAyHkOEQMhxChkPoB/3Dr59f6yf7/effnEqlfTo+8fPTm9tM/11O9hxChkPIcAjhmONE96QKukfeHH9Urm0yVui2eZpcf+LvcrLnEDIcQoZDqDTmOHXHB12T7/SVcUPlXPTz7hilOzZKjyG67dtzCBkOIcMh1B5zbEk/a6D769a5JuOGyfXfZM8hZDiEDIfQY2OOU6J+oiIxH9MdT3Sf6dxkzyFkOIQMh1B7zJG+/01qJLufndRzTNqsfLYr8Xex5xAyHEKGQ6g05kislTjdXJ+y9ewmcXy3liX9d7HnEDIcQoZD6OupPcEmNY8315cm1sRW2qdjbrLnEDIcQoZDCMccW88Ubq496R4/ubatZyjd6++aPDOy5xAyHEKGQ6g0z/FUjWfF1nqWrXO9Ya3v5JiTPYeQ4RAyHEKRZytbcxKJz07mb7rtd03GEIm5FnsOIcMhZDiE2s9WnqpXeNte7BXp+Y/JeStt2nMIGQ4hwyE0mudI1CUk5jO6x1SuZ+Lm+ttJO/YcQoZDyHAIRWpIT4k5kkld5FadR+L30/3sFp+tqM1wCBkOIdyfY7KfJu0Rftqq/Uzcjyd7i5229l+vSLRpzyFkOIQMh1D7vbLdd5515w8S992KxFzL1rU9VetqzyFkOIQMhxCOObZqHSbzFlv3+8p5qZ3uM5StdSWJOg/nObTGcAgZDqH2PMdp8t36qfeSVNpM1IukxwfOc+gqwyFkOIRG71vpvmdk8tnEPuiVehSSrus8JdbjVNhzCBkOIcMhNNqHtHt84rt4uv5063puvrdliz2HkOEQMhxCo3qOxPpYaqcifXzX1txJYn+Ok2tl1WY4hAyHUGmtbEX3e/zWc5muRC1qZW1wRXqvDus5tMZwCBkOodI8x+R5QWIP9YpK3UZF4tlK5Ton47at+Rt7DiHDIWQ4hEY1pJXjt2ob37BH1ta9P/H7dE8wXWU4hAyH0GhPsMoxk/0tTt376KRepFt7UVn/MnnGlK47IfYcQoZDyHAItdetVCTWtXbPRed96jrpvIk1PltrZ+w5hAyHkOEQatdzVI5P7OdR8dR5u+ei4ydtTuZRiD2HkOEQMhxCpffKksT+oVt1kYm5B2o/MRdSubbKMZM9Ve05hAyHkOEQGr1XtuLmWo9umzf3G52MpbZqYrrH2HMIGQ4hwyFUmueY3Pu3pPfFIjfrRSptTljPoTWGQ8hwCJVqSE/p5yPpesytfcDos4k5m0n71M7JMYfaDIeQ4RAqrZU9Ve6L6fmPrec+lTa31u7SZxO2fv/2HEKGQ8hwCI3et0JuzjFMxh+J8UH3//jUO1ms59CI4RAyHELtZytbJmORrfv6G/bnIIlnUtZzaI3hEDIcQpF5DpLYC7x7/FY9bPr5y+S8lT1hK+w5hAyHkOEQau993pXYz3vynX5rfJNYb5LYB31ynfYcQoZDyHAItWtIb+5H3n2nCbV/c28uOn7S5tacU3cux55DyHAIGQ6h9phjy9Y8weSdaiS9NnXrXFvXSew5hAyHkOEQemzMcdpad/rUeGLyvGNrvmdyXmtI1WY4hAyH0Nr+HBOTZyVb8xyJeQKyNZZK77dmzyFkOIQMh1BpzJFYw5LY9zNha43MpCY0sVe69RwaMRxChkPosf059H72HEKGQ8hwCBkOIcMhZDiEDIfQX118zuO83J0UAAAAAElFTkSuQmCC" alt="DoorDash QR Code"></div>
+    </div>
+
+  </div>
   </div>
   <div>
     <div class="map-placeholder">
@@ -2188,7 +2285,7 @@
     <h3>Does Applemen cater?</h3>
     <p>Yes. Catering includes chicken salad, pulled pork BBQ, beef brisket, steamer meat, cole slaw, macaroni salad, potato salad, applesauce, green beans, soup, baked beans, mac and cheese, scalloped potatoes, bread pudding, fruit cobbler, coconut pie, and cheesecake. Large orders require 2 weeks notice.</p>
     <h3>What are the hours at Applemen Sports Bar?</h3>
-    <p>Monday through Thursday 11:00 AM to 11:00 PM, Friday and Saturday 11:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays.</p>
+    <p>Monday through Thursday 11:00 AM to 11:00 PM, Friday 11:00 AM to 1:00 AM, Saturday 9:00 AM to 1:00 AM, and Sunday 9:00 AM to 9:00 PM. Hours may vary on holidays.</p>
     <h3>How do I contact Applemen Sports Bar?</h3>
     <p>Call (304) 810-8640. Applemen Sports Bar is at 72 Pedal Car Dr, Inwood, WV 25428.</p>
   </div>
@@ -2200,7 +2297,8 @@
   <div class="footer-logo">Applemen Sports Bar</div>
   <div class="footer-links">
     <a href="/pickleball">Pickleball</a>
-    <a href="/cornhole-volleyball">Cornhole &amp; volleyball</a>
+    <a href="/cornhole">Cornhole</a>
+    <a href="/volleyball">Volleyball</a>
     <a href="/live-music-trivia">Live music &amp; trivia</a>
     <a href="/menu">Menu</a>
     <a href="/family-friendly">Family friendly</a>
